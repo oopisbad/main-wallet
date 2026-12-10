@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#150d22"/>
+      <stop offset="1" stop-color="#08060c"/>
+    </linearGradient>
+    <linearGradient id="wallet" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b78bff"/>
+      <stop offset="1" stop-color="#6d3bd4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="14" y="19" width="36" height="27" rx="8" fill="url(#wallet)"/>
+  <rect x="20" y="24" width="22" height="7" rx="3.5" fill="#1a1029" fill-opacity="0.32"/>
+  <circle cx="44" cy="35.5" r="7" fill="#170d26"/>
+  <circle cx="44" cy="35.5" r="2.6" fill="#e3d5ff"/>
+</svg>
