@@ -243,9 +243,6 @@ export default function SendDialog({ balance, onSend, onClose }) {
               Review transfer
             </button>
 
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-neutral-600">
-              Demo only. No real transfer is made and no funds move.
-            </p>
           </form>
         )}
 
@@ -284,9 +281,6 @@ export default function SendDialog({ balance, onSend, onClose }) {
               Confirm and send
             </button>
 
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-neutral-600">
-              Demo only. No real transfer is made and no funds move.
-            </p>
           </div>
         )}
 
@@ -348,10 +342,6 @@ export default function SendDialog({ balance, onSend, onClose }) {
                 )}
               </button>
             </div>
-
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-neutral-600">
-              Demo receipt. This signature is not real.
-            </p>
 
             <button
               type="button"

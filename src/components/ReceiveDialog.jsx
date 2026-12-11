@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
 import { DEMO_WALLET_ADDRESS } from "../lib/config.js";
 import { buildFakeQr } from "../lib/fakeQr.js";
+import SolanaIcon from "./SolanaIcon.jsx";
 
 const QR_SIZE = 33;
 
@@ -70,21 +71,26 @@ export default function ReceiveDialog({ onClose }) {
           </span>
 
           <div className="wallet-qr">
-            <svg
-              viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
-              className="h-full w-full"
-              shapeRendering="crispEdges"
-              role="img"
-              aria-label="Demo QR code"
-            >
-              <rect width={QR_SIZE} height={QR_SIZE} fill="#ffffff" />
-              {modules.map((key) => {
-                const [x, y] = key.split("-").map(Number);
-                return (
-                  <rect key={key} x={x} y={y} width="1" height="1" fill="#0b0b0b" />
-                );
-              })}
-            </svg>
+            <div className="relative h-full w-full">
+              <svg
+                viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
+                className="h-full w-full"
+                shapeRendering="crispEdges"
+                role="img"
+                aria-label="Wallet QR code"
+              >
+                <rect width={QR_SIZE} height={QR_SIZE} fill="#ffffff" />
+                {modules.map((key) => {
+                  const [x, y] = key.split("-").map(Number);
+                  return (
+                    <rect key={key} x={x} y={y} width="1" height="1" fill="#0b0b0b" />
+                  );
+                })}
+              </svg>
+              <div className="qr-logo">
+                <SolanaIcon className="h-11 w-11" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -96,10 +102,6 @@ export default function ReceiveDialog({ onClose }) {
             {DEMO_WALLET_ADDRESS}
           </p>
         </div>
-
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-neutral-600">
-          Demo code and address. This QR code is not scannable and holds no funds.
-        </p>
 
         <button
           type="button"

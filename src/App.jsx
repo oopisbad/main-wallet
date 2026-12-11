@@ -7,6 +7,7 @@ import OpsecDialog from "./components/OpsecDialog.jsx";
 import BalanceEditor from "./components/BalanceEditor.jsx";
 import ReceiveDialog from "./components/ReceiveDialog.jsx";
 import SendDialog from "./components/SendDialog.jsx";
+import LockScreen from "./components/LockScreen.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import {
   CHANGE_PERCENT,
@@ -16,6 +17,7 @@ import {
 import { changeFromPercent, loadSolAmount, saveSolAmount } from "./lib/format.js";
 
 export default function App() {
+  const [unlocked, setUnlocked] = useState(false);
   const [solAmount, setSolAmount] = useState(loadSolAmount);
   const [opsecOpen, setOpsecOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
@@ -51,6 +53,8 @@ export default function App() {
 
   const anyModalOpen = opsecOpen || editorOpen || receiveOpen || sendOpen;
 
+  const unlock = useCallback(() => setUnlocked(true), []);
+
   useEffect(() => {
     if (!anyModalOpen) return;
     const previous = document.body.style.overflow;
@@ -59,6 +63,17 @@ export default function App() {
       document.body.style.overflow = previous;
     };
   }, [anyModalOpen]);
+
+  if (!unlocked) {
+    return (
+      <div className="relative min-h-dvh w-full text-white">
+        <div className="app-backdrop" aria-hidden="true" />
+        <div className="relative z-10 flex min-h-dvh w-full items-center justify-center p-4">
+          <LockScreen onUnlock={unlock} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative min-h-dvh w-full text-white">
