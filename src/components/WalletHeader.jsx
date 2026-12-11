@@ -14,10 +14,10 @@ export default function WalletHeader({ balance, change, onOpenEditor, onBlocked 
           </div>
           <div className="leading-tight">
             <p className="text-[10.5px] font-medium tracking-wide text-neutral-500">
-              @mainwallet
+              @sn3ak3y
             </p>
             <h1 className="text-[16px] font-semibold tracking-[-0.01em] text-white">
-              Main Wallet
+              Sn3ak3y Wallet
             </h1>
           </div>
         </div>

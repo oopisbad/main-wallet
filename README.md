@@ -35,15 +35,23 @@ Edit `src/lib/config.js`:
 - `INITIAL_USD_BALANCE` — starting balance (default `951.23`).
 - `INITIAL_SOL_AMOUNT` — derived from the balance and the rate.
 - `CHANGE_PERCENT` — green change indicator percentage.
+- `DEMO_WALLET_ADDRESS` — the fake Solana address that Receive shows.
+- `TRANSFER_FEE_SOL` — the fixed network fee in the Send flow.
 
 ## How it works
 
+- **Receive** opens a sheet with a demo QR code, the demo address and a copy
+  button. The QR code is decorative and does not scan.
+- **Send** opens a local transfer flow: recipient, amount, review, short
+  sending state, then a receipt with a demo transaction signature. The amount
+  and fee are removed from the local balance and stored in `localStorage`.
+  Nothing leaves the device.
+- **Swap**, **Buy**, search, expand, tokens and nav show:
+  "You are in opsec mode, cannot interact with blockchain".
 - Tap the large USD balance **5 times in a row** (within 1.5 seconds between
   taps) to open the balance editor. Enter a SOL quantity and press Save.
   The SOL row and the main balance update together, and the quantity is stored
   in `localStorage` under `demo-wallet.sol-quantity`.
-- Every wallet control (actions, search, expand, tokens, nav) shows:
-  "You are in opsec mode, cannot interact with blockchain".
 - The tap counter resets on scroll, on a drag, after activation and after a
   short pause.
 

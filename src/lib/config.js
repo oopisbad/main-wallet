@@ -9,3 +9,10 @@ export const INITIAL_SOL_AMOUNT = Number(
 );
 export const CHANGE_PERCENT = 1.84; // positive, shown in green
 export const STORAGE_KEY = "demo-wallet.sol-quantity";
+
+// Demo only. No person controls this address and it holds no funds.
+export const DEMO_WALLET_ADDRESS =
+  "8FhX4kQ2mN7pRtYw3LsJcVeB6nGaUiDq1Zo5TxHrKbMv";
+
+// Fixed local network fee for the demo send flow.
+export const TRANSFER_FEE_SOL = 0.000005;

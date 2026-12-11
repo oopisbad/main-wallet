@@ -5,17 +5,27 @@ import PerpsCard from "./components/PerpsCard.jsx";
 import TokenList from "./components/TokenList.jsx";
 import OpsecDialog from "./components/OpsecDialog.jsx";
 import BalanceEditor from "./components/BalanceEditor.jsx";
+import ReceiveDialog from "./components/ReceiveDialog.jsx";
+import SendDialog from "./components/SendDialog.jsx";
 import BottomNav from "./components/BottomNav.jsx";
-import { CHANGE_PERCENT, SOL_USD_RATE } from "./lib/config.js";
+import {
+  CHANGE_PERCENT,
+  SOL_USD_RATE,
+  TRANSFER_FEE_SOL,
+} from "./lib/config.js";
 import { changeFromPercent, loadSolAmount, saveSolAmount } from "./lib/format.js";
 
 export default function App() {
   const [solAmount, setSolAmount] = useState(loadSolAmount);
   const [opsecOpen, setOpsecOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [receiveOpen, setReceiveOpen] = useState(false);
+  const [sendOpen, setSendOpen] = useState(false);
 
   const blocked = useCallback(() => setOpsecOpen(true), []);
   const openEditor = useCallback(() => setEditorOpen(true), []);
+  const openReceive = useCallback(() => setReceiveOpen(true), []);
+  const openSend = useCallback(() => setSendOpen(true), []);
 
   const totalUsd = solAmount * SOL_USD_RATE;
   const change = changeFromPercent(totalUsd, CHANGE_PERCENT);
@@ -26,7 +36,20 @@ export default function App() {
     setEditorOpen(false);
   }, []);
 
-  const anyModalOpen = opsecOpen || editorOpen;
+  // The demo send lowers the local balance and keeps it after a reload.
+  const handleSend = useCallback(
+    (amount) => {
+      const next = Math.max(
+        0,
+        Number((solAmount - amount - TRANSFER_FEE_SOL).toFixed(9))
+      );
+      saveSolAmount(next);
+      setSolAmount(next);
+    },
+    [solAmount]
+  );
+
+  const anyModalOpen = opsecOpen || editorOpen || receiveOpen || sendOpen;
 
   useEffect(() => {
     if (!anyModalOpen) return;
@@ -48,7 +71,7 @@ export default function App() {
             onBlocked={blocked}
           />
 
-          <ActionGrid onBlocked={blocked} />
+          <ActionGrid onReceive={openReceive} onSend={openSend} onBlocked={blocked} />
 
           <PerpsCard onBlocked={blocked} />
 
@@ -71,6 +94,14 @@ export default function App() {
           initialAmount={solAmount}
           onSave={handleSave}
           onCancel={() => setEditorOpen(false)}
+        />
+      )}
+      {receiveOpen && <ReceiveDialog onClose={() => setReceiveOpen(false)} />}
+      {sendOpen && (
+        <SendDialog
+          balance={solAmount}
+          onSend={handleSend}
+          onClose={() => setSendOpen(false)}
         />
       )}
     </div>
