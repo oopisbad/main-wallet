@@ -66,9 +66,9 @@ export default function App() {
 
   if (!unlocked) {
     return (
-      <div className="relative min-h-dvh w-full text-white">
+      <div className="relative h-dvh w-full overflow-hidden text-white">
         <div className="app-backdrop" aria-hidden="true" />
-        <div className="relative z-10 flex min-h-dvh w-full items-center justify-center p-4">
+        <div className="relative z-10 flex h-full w-full items-center justify-center p-4">
           <LockScreen onUnlock={unlock} />
         </div>
       </div>
@@ -76,10 +76,10 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-dvh w-full text-white">
+    <div className="relative h-dvh w-full overflow-hidden text-white">
       <div className="app-backdrop" aria-hidden="true" />
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[440px] p-2 sm:p-5">
-        <div className="wallet-shell screen-enter flex w-full flex-col">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[440px] p-2 sm:p-5">
+        <div className="wallet-shell screen-enter flex h-full w-full flex-col justify-between overflow-hidden">
           <div className="rise" style={{ "--rise-index": 0 }}>
             <WalletHeader
               balance={totalUsd}
@@ -105,8 +105,6 @@ export default function App() {
               onBlocked={blocked}
             />
           </div>
-
-          <div className="min-h-6 flex-1" />
 
           <div className="rise" style={{ "--rise-index": 4 }}>
             <BottomNav onBlocked={blocked} />
