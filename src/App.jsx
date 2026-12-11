@@ -79,28 +79,38 @@ export default function App() {
     <div className="relative min-h-dvh w-full text-white">
       <div className="app-backdrop" aria-hidden="true" />
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[440px] p-2 sm:p-5">
-        <div className="wallet-shell flex w-full flex-col">
-          <WalletHeader
-            balance={totalUsd}
-            change={change}
-            onOpenEditor={openEditor}
-            onBlocked={blocked}
-          />
+        <div className="wallet-shell screen-enter flex w-full flex-col">
+          <div className="rise" style={{ "--rise-index": 0 }}>
+            <WalletHeader
+              balance={totalUsd}
+              change={change}
+              onOpenEditor={openEditor}
+              onBlocked={blocked}
+            />
+          </div>
 
-          <ActionGrid onReceive={openReceive} onSend={openSend} onBlocked={blocked} />
+          <div className="rise" style={{ "--rise-index": 1 }}>
+            <ActionGrid onReceive={openReceive} onSend={openSend} onBlocked={blocked} />
+          </div>
 
-          <PerpsCard onBlocked={blocked} />
+          <div className="rise" style={{ "--rise-index": 2 }}>
+            <PerpsCard onBlocked={blocked} />
+          </div>
 
-          <TokenList
-            solAmount={solAmount}
-            usdValue={totalUsd}
-            change={change}
-            onBlocked={blocked}
-          />
+          <div className="rise" style={{ "--rise-index": 3 }}>
+            <TokenList
+              solAmount={solAmount}
+              usdValue={totalUsd}
+              change={change}
+              onBlocked={blocked}
+            />
+          </div>
 
           <div className="min-h-6 flex-1" />
 
-          <BottomNav onBlocked={blocked} />
+          <div className="rise" style={{ "--rise-index": 4 }}>
+            <BottomNav onBlocked={blocked} />
+          </div>
         </div>
       </div>
 

@@ -1,9 +1,15 @@
+import useDismiss from "../hooks/useDismiss.js";
+
 export default function OpsecDialog({ onClose }) {
+  const { closing, requestClose } = useDismiss(onClose);
+
   return (
     <div className="modal-layer">
-      <div className="modal-backdrop" />
+      <div className={`modal-backdrop ${closing ? "is-closing" : ""}`} />
       <div
-        className="modal-card w-[min(320px,86vw)] rounded-[22px] border border-white/[0.07] bg-[#191919] p-5 text-center shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]"
+        className={`modal-card w-[min(320px,86vw)] rounded-[22px] border border-white/[0.07] bg-[#191919] p-5 text-center shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)] ${
+          closing ? "is-closing" : ""
+        }`}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="opsec-title"
@@ -35,7 +41,7 @@ export default function OpsecDialog({ onClose }) {
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={requestClose}
           className="mt-5 w-full rounded-xl bg-white py-2.5 text-[14px] font-semibold text-black transition active:scale-[0.98] active:bg-neutral-200"
         >
           OK

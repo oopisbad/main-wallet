@@ -7,6 +7,7 @@ import {
   randomSignature,
   shortenAddress,
 } from "../lib/wallet.js";
+import useDismiss from "../hooks/useDismiss.js";
 
 const AMOUNT_PATTERN = /^\d*\.?\d{0,9}$/;
 const PERCENTS = [25, 50, 75, 100];
@@ -41,6 +42,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
   const [errors, setErrors] = useState({});
   const [signature, setSignature] = useState("");
   const [copied, setCopied] = useState(false);
+  const { closing, requestClose } = useDismiss(onClose);
   const timerRef = useRef(null);
 
   useEffect(
@@ -119,12 +121,12 @@ export default function SendDialog({ balance, onSend, onClose }) {
   return (
     <div className="sheet-layer">
       <div
-        className="modal-backdrop"
-        onClick={step === "sending" ? undefined : onClose}
+        className={`modal-backdrop ${closing ? "is-closing" : ""}`}
+        onClick={step === "sending" ? undefined : requestClose}
       />
 
       <div
-        className="sheet-card"
+        className={`sheet-card ${closing ? "is-closing" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="send-title"
@@ -153,7 +155,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
           {step !== "sending" && (
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               aria-label="Close"
               className="icon-btn -mr-2 shrink-0"
             >
@@ -163,7 +165,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
         </div>
 
         {step === "form" && (
-          <form className="mt-4" onSubmit={submitForm} noValidate>
+          <form className="step-in mt-4" onSubmit={submitForm} noValidate>
             <label
               htmlFor="send-address"
               className="text-[12px] font-medium text-neutral-400"
@@ -247,7 +249,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
         )}
 
         {step === "review" && (
-          <div className="mt-4">
+          <div className="step-in mt-4">
             <div className="rounded-2xl border border-white/[0.07] bg-ink-900 px-3.5 py-2 divide-y divide-white/[0.05]">
               <ReviewRow
                 label="To"
@@ -285,7 +287,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
         )}
 
         {step === "sending" && (
-          <div className="flex flex-col items-center py-10">
+          <div className="step-in flex flex-col items-center py-10">
             <Loader2 size={30} strokeWidth={2} className="animate-spin text-accent" />
             <p className="mt-4 text-[13.5px] font-semibold text-white">
               Sending {formatSol(parsed)} SOL
@@ -300,9 +302,9 @@ export default function SendDialog({ balance, onSend, onClose }) {
         )}
 
         {step === "sent" && (
-          <div className="mt-2">
+          <div className="step-in mt-2">
             <div className="flex flex-col items-center py-4">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-[#16351f]">
+              <span className="success-pop grid h-14 w-14 place-items-center rounded-full bg-[#16351f]">
                 <Check size={28} strokeWidth={2.6} className="text-[#5be08a]" />
               </span>
               <p className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-white">
@@ -345,7 +347,7 @@ export default function SendDialog({ balance, onSend, onClose }) {
 
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="mt-4 w-full rounded-xl bg-white py-3 text-[14px] font-semibold text-black transition active:scale-[0.98] active:bg-neutral-200"
             >
               Done

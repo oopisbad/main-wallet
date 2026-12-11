@@ -49,7 +49,10 @@ export default function WalletHeader({ balance, change, onOpenEditor, onBlocked 
           aria-label="Wallet balance"
           className="block w-full select-none rounded-xl text-left outline-none active:opacity-90"
         >
-          <span className="block text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
+          <span
+            key={balance}
+            className="amount-tick block text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-white"
+          >
             {formatUsd(balance)}
           </span>
         </button>

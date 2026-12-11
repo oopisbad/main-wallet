@@ -93,7 +93,7 @@ button {
   }
 
   .action-btn {
-    @apply flex flex-col items-center justify-center gap-1.5 rounded-[16px] border border-white/[0.04] bg-ink-750 py-3 shadow-action transition duration-150 active:scale-[0.96] active:bg-ink-700;
+    @apply flex flex-col items-center justify-center gap-1.5 rounded-[16px] border border-white/[0.04] bg-ink-750 py-3 shadow-action transition duration-200 ease-out hover:bg-ink-700 active:scale-[0.96] active:bg-ink-700;
   }
 
   .field {
@@ -239,10 +239,192 @@ button {
   }
 }
 
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.screen-enter {
+  animation: screen-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes screen-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+}
+
+.screen-exit {
+  animation: screen-out 0.24s ease-in both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--rise-index, 0) * 55ms + 60ms);
+}
+
+@keyframes sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+.sheet-card.is-closing {
+  animation: sheet-out 0.2s ease-in both;
+}
+
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.modal-card.is-closing {
+  animation: dialog-out 0.18s ease-in both;
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.modal-backdrop.is-closing {
+  animation: fade-out 0.18s ease-in both;
+}
+
+.step-in {
+  animation: step-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.amount-tick {
+  animation: amount-tick 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes amount-tick {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pin-dot {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pin-dot.is-filled {
+  animation: dot-pop 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes dot-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.success-pop {
+  animation: success-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.24s ease-out both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal-backdrop,
   .modal-card,
-  .sheet-card {
+  .sheet-card,
+  .screen-enter,
+  .screen-exit,
+  .rise,
+  .step-in,
+  .amount-tick,
+  .pin-dot.is-filled,
+  .success-pop,
+  .pop-in {
     animation: none;
   }
 }

@@ -2,12 +2,14 @@ import { useMemo, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
 import { DEMO_WALLET_ADDRESS } from "../lib/config.js";
 import { buildFakeQr } from "../lib/fakeQr.js";
+import useDismiss from "../hooks/useDismiss.js";
 import SolanaIcon from "./SolanaIcon.jsx";
 
 const QR_SIZE = 33;
 
 export default function ReceiveDialog({ onClose }) {
   const [status, setStatus] = useState(null); // "copied" | "failed"
+  const { closing, requestClose } = useDismiss(onClose);
   const grid = useMemo(() => buildFakeQr(DEMO_WALLET_ADDRESS, QR_SIZE), []);
 
   const modules = useMemo(() => {
@@ -32,10 +34,10 @@ export default function ReceiveDialog({ onClose }) {
 
   return (
     <div className="sheet-layer">
-      <div className="modal-backdrop" onClick={onClose} />
+      <div className={`modal-backdrop ${closing ? "is-closing" : ""}`} onClick={requestClose} />
 
       <div
-        className="sheet-card"
+        className={`sheet-card ${closing ? "is-closing" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="receive-title"
@@ -56,7 +58,7 @@ export default function ReceiveDialog({ onClose }) {
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Close"
             className="icon-btn -mr-2 -mt-1 shrink-0"
           >
@@ -129,7 +131,7 @@ export default function ReceiveDialog({ onClose }) {
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={requestClose}
           className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-[14px] font-semibold text-neutral-300 transition active:scale-[0.98]"
         >
           Close
