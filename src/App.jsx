@@ -61,8 +61,9 @@ export default function App() {
   }, [anyModalOpen]);
 
   return (
-    <div className="min-h-dvh w-full text-white">
-      <div className="mx-auto flex min-h-dvh w-full max-w-[440px] p-2 sm:p-5">
+    <div className="relative min-h-dvh w-full text-white">
+      <div className="app-backdrop" aria-hidden="true" />
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[440px] p-2 sm:p-5">
         <div className="wallet-shell flex w-full flex-col">
           <WalletHeader
             balance={totalUsd}

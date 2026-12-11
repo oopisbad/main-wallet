@@ -30,6 +30,27 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Printed stripe layer behind the wallet. It stays dim so the text keeps contrast. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(110% 48% at 50% -6%, rgba(124, 58, 237, 0.14), transparent 58%),
+    radial-gradient(90% 60% at 50% 45%, rgba(5, 5, 5, 0.35), transparent 75%),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.72) 0%,
+      rgba(5, 5, 5, 0.9) 45%,
+      rgba(5, 5, 5, 0.97) 100%
+    ),
+    url("./assets/zebra-stripes.jpg");
+  background-size: auto, auto, auto, cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
 .wallet-shell {
   padding:
     max(18px, env(safe-area-inset-top)) 18px
@@ -38,7 +59,14 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.055);
   background:
     radial-gradient(120% 60% at 50% -12%, rgba(148, 96, 255, 0.07), transparent 60%),
-    linear-gradient(180deg, #161616 0%, #111111 55%, #0c0c0c 100%);
+    linear-gradient(
+      180deg,
+      rgba(23, 23, 23, 0.9) 0%,
+      rgba(17, 17, 17, 0.92) 55%,
+      rgba(12, 12, 12, 0.94) 100%
+    );
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
   box-shadow:
     0 40px 100px -40px rgba(0, 0, 0, 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
@@ -52,6 +80,8 @@ button {
       radial-gradient(120% 55% at 50% -10%, rgba(148, 96, 255, 0.08), transparent 60%),
       transparent;
     box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     padding-left: 16px;
     padding-right: 16px;
   }
